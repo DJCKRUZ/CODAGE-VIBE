@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - DJONDE JONAS CYRILLE</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Sora', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Gradient background */
+        body {
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #7e22ce, #06b6d4);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .container-cv {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Back button */
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 2rem;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Main CV card */
+        .cv-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            color: #1a1a1a;
+        }
+
+        .cv-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 2rem;
+        }
+
+        .cv-header h1 {
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .cv-header p {
+            font-size: 1.1rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .cv-contact {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: #555;
+            margin-top: 1rem;
+        }
+
+        .cv-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Sections */
+        .cv-section {
+            margin-bottom: 2rem;
+        }
+
+        .cv-section-title {
+            font-size: 1.4rem;
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #667eea;
+            font-weight: 700;
+        }
+
+        .cv-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .cv-item:last-child {
+            border-bottom: none;
+        }
+
+        .cv-item-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 0.3rem;
+        }
+
+        .cv-item-subtitle {
+            font-size: 0.95rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .cv-item-date {
+            font-size: 0.85rem;
+            color: #999;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .cv-item-description {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .cv-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cv-card {
+                padding: 1.5rem;
+            }
+
+            .cv-header h1 {
+                font-size: 2rem;
+            }
+
+            .cv-contact {
+                gap: 1rem;
+                flex-direction: column;
+            }
+
+            .container-cv {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-cv">
+        <a href="Index.html" class="back-btn">← Retour à l'accueil</a>
+        
+        <div class="cv-card">
+            <!-- Header -->
+            <div class="cv-header">
+                <h1>DJONDE JONAS CYRILLE</h1>
+                <p>Développeur Frontend & Consultant International Senior</p>
+                <div class="cv-contact">
+                    <div class="cv-contact-item">📧 djondejonascyrille@gmail.com</div>
+                    <div class="cv-contact-item">📱 +225 0748 630 865</div>
+                    <div class="cv-contact-item">📍 Côte d'Ivoire</div>
+                </div>
+            </div>
+
+            <!-- Profil -->
+            <div class="cv-section">
+                <h2 class="cv-section-title">Profil Professionnel</h2>
+                <p class="cv-item-description">
+                    Développeur Frontend passionné avec 15+ ans d'expérience en création d'interfaces modernes et performantes. 
+                    Spécialiste en technologies web évolutives, consultance stratégique et innovation numérique. 
+                    Capable de transformer des idées complexes en solutions élégantes et user-friendly. 
+                    Actuellement basé en Côte d'Ivoire avec une portée internationale.
+                </p>
+            </div>
+
+            <!-- Expérience -->
+            <div class="cv-section">
+                <h2 class="cv-section-title">Expérience Professionnelle</h2>
+                
+                <div class="cv-item">
+                    <div class="cv-item-title">Consultant International Senior</div>
+                    <div class="cv-item-subtitle">Freelance | International</div>
+                    <div class="cv-item-date">2015 - Présent</div>
+                    <div class="cv-item-description">
+                        Accompagnement d'entreprises dans leur transformation numérique et développement de solutions frontend innovantes.
+                    </div>
+                    <div class="cv-skills">
+                        <span class="skill-badge">Stratégie digitale</span>
+                        <span class="skill-badge">Frontend moderne</span>
+                        <span class="skill-badge">UX/UI</span>
+                    </div>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">Développeur Frontend Senior</div>
+                    <div class="cv-item-subtitle">Agences Web & Startups</div>
+                    <div class="cv-item-date">2012 - 2015</div>
+                    <div class="cv-item-description">
+                        Création de platforms web haute performance, gestion de projets complexes et mentorat d'équipes de développement.
+                    </div>
+                    <div class="cv-skills">
+                        <span class="skill-badge">React.js</span>
+                        <span class="skill-badge">Vue.js</span>
+                        <span class="skill-badge">Responsive Design</span>
+                    </div>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">Développeur Web</div>
+                    <div class="cv-item-subtitle">Agence digitale locale</div>
+                    <div class="cv-item-date">2010 - 2012</div>
+                    <div class="cv-item-description">
+                        Développement de sites web, intégration HTML/CSS et maintenance de projets clients.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compétences -->
+            <div class="cv-section">
+                <h2 class="cv-section-title">Competences Techniques</h2>
+                
+                <div class="cv-item">
+                    <div class="cv-item-subtitle" style="border: none; padding: 0;">Frontend</div>
+                    <div class="cv-skills">
+                        <span class="skill-badge">HTML5</span>
+                        <span class="skill-badge">CSS3</span>
+                        <span class="skill-badge">JavaScript</span>
+                        <span class="skill-badge">React.js</span>
+                        <span class="skill-badge">Vue.js</span>
+                        <span class="skill-badge">Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-subtitle" style="border: none; padding: 0;">Tools & Frameworks</div>
+                    <div class="cv-skills">
+                        <span class="skill-badge">Next.js</span>
+                        <span class="skill-badge">TypeScript</span>
+                        <span class="skill-badge">Webpack</span>
+                        <span class="skill-badge">Git</span>
+                        <span class="skill-badge">Figma</span>
+                        <span class="skill-badge">Adobe XD</span>
+                    </div>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-subtitle" style="border: none; padding: 0;">Soft Skills</div>
+                    <div class="cv-skills">
+                        <span class="skill-badge">Leadership</span>
+                        <span class="skill-badge">Communication</span>
+                        <span class="skill-badge">Gestion de projets</span>
+                        <span class="skill-badge">Mentorat</span>
+                        <span class="skill-badge">Pensée créative</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formations -->
+            <div class="cv-section">
+                <h2 class="cv-section-title">Formation</h2>
+                
+                <div class="cv-item">
+                    <div class="cv-item-title">Licence en Informatique</div>
+                    <div class="cv-item-subtitle">Université de Cocody</div>
+                    <div class="cv-item-date">2008 - 2011</div>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">Certification Web Development</div>
+                    <div class="cv-item-subtitle">Courses en ligne (Udemy, Coursera)</div>
+                    <div class="cv-item-date">2010 - Présent</div>
+                    <p class="cv-item-description">Formation continue en technologies web modernes</p>
+                </div>
+            </div>
+
+            <!-- Projets -->
+            <div class="cv-section">
+                <h2 class="cv-section-title">Projets Remarquables</h2>
+                
+                <div class="cv-item">
+                    <div class="cv-item-title">Platform de E-Commerce Moderne</div>
+                    <div class="cv-item-description">
+                        Développement d'une plateforme e-commerce complète avec React.js, capable de traiter +10,000 utilisateurs simultanés.
+                        Intégration de paiements, gestion d'inventaire et analytics avancée.
+                    </div>
+                    <div class="cv-skills">
+                        <span class="skill-badge">React</span>
+                        <span class="skill-badge">Node.js</span>
+                        <span class="skill-badge">MongoDB</span>
+                    </div>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">Application SaaS avec Dashboard Interactif</div>
+                    <div class="cv-item-description">
+                        Création d'une application SaaS complète avec interface de gestion avancée, real-time analytics et export rapide.
+                    </div>
+                    <div class="cv-skills">
+                        <span class="skill-badge">Vue.js</span>
+                        <span class="skill-badge">Firebase</span>
+                        <span class="skill-badge">Chart.js</span>
+                    </div>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">Site Gouvernemental Responsive</div>
+                    <div class="cv-item-description">
+                        Refonte complète d'un site gouvernemental avec accessibilité WCAG 2.1, performance optimisée et expérience multi-appareil.
+                    </div>
+                    <div class="cv-skills">
+                        <span class="skill-badge">HTML5</span>
+                        <span class="skill-badge">CSS3</span>
+                        <span class="skill-badge">Performance</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Langues -->
+            <div class="cv-section">
+                <h2 class="cv-section-title">Langues</h2>
+                <div class="cv-skills">
+                    <span class="skill-badge">Français (Natif)</span>
+                    <span class="skill-badge">Anglais (Bilingue)</span>
+                    <span class="skill-badge">Espagnol (Intermédiaire)</span>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #e0e0e0; color: #999;">
+                <p>Disponible pour nouvelles opportunités • Consultant international</p>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;">Dernière mise à jour: Février 2026</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
