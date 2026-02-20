@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie de Produits - Animation Fluide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --card-bg: #ffffff;
+            --card-shadow: rgba(0, 0, 0, 0.1);
+            --accent-color: #6366f1;
+            --border-light: #e5e7eb;
+        }
+
+        body.dark-mode {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --card-bg: #2d2d2d;
+            --card-shadow: rgba(0, 0, 0, 0.5);
+            --border-light: #3d3d3d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 2px solid var(--border-light);
+            border-radius: 50px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle:hover {
+            box-shadow: 0 4px 12px var(--card-shadow);
+            transform: scale(1.05);
+        }
+
+        .theme-toggle span {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .gallery {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px var(--card-shadow);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            border: 1px solid var(--border-light);
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .product-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .product-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .product-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 24px var(--card-shadow);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-card:nth-child(1) .product-image {
+            background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-card:nth-child(2) .product-image {
+            background-image: url('https://images.unsplash.com/photo-1523170535258-f5ed11844a49?w=500&h=500&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-card:nth-child(3) .product-image {
+            background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.15;
+            }
+        }
+
+        .product-emoji {
+            z-index: 1;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
+            display: none;
+        }
+
+        .product-content {
+            padding: 24px;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .product-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 16px;
+        }
+
+        .product-button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .product-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .product-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 16px rgba(99, 102, 241, 0.4);
+        }
+
+        .product-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎨 Galerie Produits</h1>
+        <button class="theme-toggle" id="themeToggle">
+            <span id="themeIcon">🌙</span>
+            <span id="themeText">Mode Sombre</span>
+        </button>
+    </header>
+
+    <div class="gallery">
+        <!-- Produit 1 -->
+        <div class="product-card">
+            <div class="product-image">
+                <div class="product-emoji">�</div>
+            </div>
+            <div class="product-content">
+                <h2 class="product-name">Sneakers Lumina X</h2>
+                <p class="product-description">Chaussures de sport ultra-confortables avec design futuriste et technologie de mousse dernière génération.</p>
+                <div class="product-price">189,99€</div>
+                <button class="product-button">
+                    <span>Ajouter au Panier</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Produit 2 -->
+        <div class="product-card">
+            <div class="product-image">
+                <div class="product-emoji">⌚</div>
+            </div>
+            <div class="product-content">
+                <h2 class="product-name">Chronos Gold Edition</h2>
+                <p class="product-description">Montre de luxe suisse avec boîtier doré, cadran bleu et bracelet cuir premium véritable.</p>
+                <div class="product-price">450,00€</div>
+                <button class="product-button">
+                    <span>Ajouter au Panier</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Produit 3 -->
+        <div class="product-card">
+            <div class="product-image">
+                <div class="product-emoji">🎧</div>
+            </div>
+            <div class="product-content">
+                <h2 class="product-name">Silence Pro Headphones</h2>
+                <p class="product-description">Casques audio pro avec isolation active, son haute fidélité et batterie 40h autonomie.</p>
+                <div class="product-price">299,99€</div>
+                <button class="product-button">
+                    <span>Ajouter au Panier</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Détection du thème préféré du système
+        const prefersDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const savedTheme = localStorage.getItem('theme');
+        
+        // Initialiser le thème
+        if (savedTheme === 'dark' || (savedTheme === null && prefersDarkMode)) {
+            document.body.classList.add('dark-mode');
+            updateThemeButton(true);
+        }
+
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            updateThemeButton(isDarkMode);
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+        });
+
+        function updateThemeButton(isDarkMode) {
+            if (isDarkMode) {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Mode Clair';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Mode Sombre';
+            }
+        }
+
+        // Interactions des cartes
+        const cards = document.querySelectorAll('.product-card');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const productName = card.querySelector('.product-name').textContent;
+                alert(`✅ ${productName} ajouté au panier!`);
+            });
+        });
+
+        // Effet de ripple au clic du bouton
+        const buttons = document.querySelectorAll('.product-button');
+        buttons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const ripple = document.createElement('span');
+                const rect = button.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                ripple.style.position = 'absolute';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.width = '10px';
+                ripple.style.height = '10px';
+                ripple.style.background = 'rgba(255, 255, 255, 0.8)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.pointerEvents = 'none';
+                ripple.style.animation = 'rippleEffect 0.6s ease-out';
+                button.style.position = 'relative';
+                button.appendChild(ripple);
+
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Animation du ripple
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes rippleEffect {
+                0% {
+                    transform: scale(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
+
