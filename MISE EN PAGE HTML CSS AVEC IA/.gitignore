@@ -1,0 +1,44 @@
+# IDE & Éditeurs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environnement Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Cache
+.cache/
+.parcel-cache/
+
+# Build outputs
+dist/
+build/
+*.map
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Fichiers temporaires
+*.tmp
+*.temp
+*.log
+
+# Environnements virtuels Python
+venv/
+env/
+.env
+.env.local
+
+# Fichiers système Windows
+desktop.ini
